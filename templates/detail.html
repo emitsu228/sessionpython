@@ -12,10 +12,29 @@
     <p>Категория: {{ ad.category.name }}</p>
 {% endif %}
 
+{% if ad.author %}
+    <p>Автор: {{ ad.author.login }}</p>
+{% endif %}
+
 {% if ad.photo %}
     <img src="{{ ad.photo }}" width="200">
 {% else %}
     <p>Фотография отсутствует</p>
+{% endif %}
+
+{% if session.get("user_id") %}
+
+    <a href="{{ url_for('edit_ad', id=ad.id) }}">
+        Редактировать
+    </a>
+
+    <form action="{{ url_for('delete_ad', id=ad.id) }}"
+          method="POST">
+
+        <button type="submit">Удалить</button>
+
+    </form>
+
 {% endif %}
 
 <a href="{{ url_for('index') }}">Назад</a>
