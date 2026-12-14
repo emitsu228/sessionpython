@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>{{ ad.title }}</h2>
+
+<p>Описание: {{ ad.description }}</p>
+
+<p>Цена: {{ ad.price }} тг</p>
+
+{% if ad.category %}
+    <p>Категория: {{ ad.category.name }}</p>
+{% endif %}
+
+{% if ad.photo %}
+    <img src="{{ ad.photo }}" width="200">
+{% else %}
+    <p>Фотография отсутствует</p>
+{% endif %}
+
+<a href="{{ url_for('index') }}">Назад</a>
+
+{% endblock %}

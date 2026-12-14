@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Все объявления</h2>
+
+{% for ad in ads %}
+
+    <h3>
+        <a href="{{ url_for('detail', id=ad.id) }}">
+            {{ ad.title }}
+        </a>
+    </h3>
+
+    <p>Цена: {{ ad.price }} тг</p>
+
+    {% if ad.category %}
+        <p>Категория: {{ ad.category.name }}</p>
+    {% endif %}
+
+    <hr>
+
+{% else %}
+
+    <p>Объявлений пока нет</p>
+
+{% endfor %}
+
+{% endblock %}
